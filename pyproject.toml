@@ -1,0 +1,34 @@
+[project]
+name = "metadata-driven-investment-pipelines"
+version = "0.1.0"
+description = "Personal project for configuration-led investment data ingestion."
+requires-python = ">=3.11"
+dependencies = [
+  "dbt-postgres>=1.9,<2",
+  "httpx>=0.28,<1",
+  "openpyxl>=3.1,<4",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic>=2.10,<3",
+  "pyyaml>=6,<7",
+  "typer>=0.15,<1",
+]
+
+[project.scripts]
+metadata-pipeline = "metadata_pipeline.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8,<9", "ruff>=0.9,<1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/metadata_pipeline"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
