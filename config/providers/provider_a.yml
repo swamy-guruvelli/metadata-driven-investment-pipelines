@@ -1,0 +1,14 @@
+name: provider_a_transactions
+format: csv
+location: tests/fixtures/provider_a.csv
+load_strategy: incremental
+primary_key: [transaction_id]
+watermark_field: updated_at
+mappings:
+  event_ref: transaction_id
+  portfolio_ref: account_id
+  asset_ref: instrument_id
+  event_type: transaction_type
+  updated_at: updated_at
+required: [transaction_id, account_id, instrument_id, transaction_type, updated_at]
+

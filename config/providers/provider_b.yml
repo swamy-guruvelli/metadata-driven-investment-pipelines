@@ -1,0 +1,13 @@
+name: provider_b_transactions
+format: json
+location: data/incoming/provider_b.json
+load_strategy: snapshot
+primary_key: [transaction_id]
+mappings:
+  id: transaction_id
+  account: account_id
+  security: instrument_id
+  kind: transaction_type
+  observed_at: observed_at
+required: [transaction_id, account_id, instrument_id, transaction_type, observed_at]
+

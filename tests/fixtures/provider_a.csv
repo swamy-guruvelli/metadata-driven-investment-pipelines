@@ -1,0 +1,4 @@
+event_ref,portfolio_ref,asset_ref,event_type,updated_at
+SYN-EVT-001,SYN-ACC-001,SYN-GB-001,BUY,2026-01-01T10:00:00Z
+SYN-EVT-002,SYN-ACC-001,SYN-GB-002,DIVIDEND,2026-01-02T10:00:00Z
+
