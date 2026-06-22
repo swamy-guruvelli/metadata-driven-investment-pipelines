@@ -1,0 +1,6 @@
+name: metadata_pipeline
+version: "1.0"
+config-version: 2
+profile: metadata_pipeline
+model-paths: ["models"]
+

@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: pipeline_health
+    columns:
+      - name: source_name
+        tests: [not_null, unique]
+
