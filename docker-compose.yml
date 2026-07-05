@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pipeline
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: pipeline
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+  runner:
+    build: .
+    profiles: ["run"]
+    environment:
+      DATABASE_URL: ${DOCKER_DATABASE_URL}
+    depends_on: [postgres]
