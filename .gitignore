@@ -8,3 +8,4 @@ data/incoming/
 data/raw/
 .env
 
+.user.yml
